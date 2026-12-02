@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detego Global | Award-winning Digital Forensics, Case Management and Endpoint Monitoring</title>
+<link rel="icon" href="assets/detego-logo-white.svg">
+<style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/open-sans-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/open-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/open-sans-latin-700-normal.woff2) format('woff2')}
+</style>
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#22366D}a:hover{color:#30A9E1}
+.d,.f{font-family:Rift,'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92;margin:0}.d{color:#22366D}.dk .d,.dk h3{color:#30A9E1}strong,b{font-weight:700}
+.m{font-family:'Open Sans',Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box;position:relative}
+.bp{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:#30A9E1;color:#0F1935;font-weight:700;font-size:15px;text-decoration:none;border-radius:2px;transition:background .2s}.bp:hover{background:#FFFFFF;color:#0F1935}
+.bo{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-radius:2px}.bo:hover{border-color:#30A9E1;color:#30A9E1}
+.nl a{color:#fff;text-decoration:none}.nl a:hover{color:#30A9E1}
+.dd{position:relative}.dm{display:none}.dd:hover .dm,.dd:focus-within .dm{display:grid}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #D8DEE2;text-decoration:none;color:#1A2020}.row:hover{color:#22366D}.row:hover .ar{transform:translateX(4px);color:#30A9E1}.ar{transition:transform .2s}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 18px;border-left:2px solid #959FA4;font:700 16px 'Open Sans',sans-serif;color:#525A5F}.tab:hover{color:#22366D}
+.tab.on{border-left-color:#30A9E1;background:#fff;color:#1A2020}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details[open] .pl{transform:rotate(45deg)}.pl{transition:transform .2s}
+.lg img{display:block;filter:grayscale(1);opacity:.75;mix-blend-mode:multiply;transition:filter .25s,opacity .25s}.lg:hover img{filter:none;opacity:1}
+.ind{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;font:700 15px 'Open Sans',sans-serif;color:#D8DEE2;border-bottom:2px solid transparent;margin-bottom:-1px}.ind:hover{color:#fff}.ind.on{color:#30A9E1;border-bottom-color:#30A9E1}
+.qb{all:unset;box-sizing:border-box;cursor:pointer;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #959FA4;color:#22366D}.qb:hover{border-color:#22366D;background:#D8DEE2}
+
+html{scroll-behavior:smooth}
+.site-hdr{position:sticky;top:12px;z-index:60;width:calc(100% - 56px);max-width:1340px;margin:14px auto -100px;border-radius:24px;background:rgba(15,25,53,.62);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(15,25,53,.18);transition:background .3s,box-shadow .3s}
+.site-hdr.open{background:rgba(15,25,53,.97)!important}.c p.d{color:#22366D}
+.site-hdr.scrolled{background:rgba(15,25,53,.84);box-shadow:0 16px 40px rgba(15,25,53,.28)}
+.site-hdr>.w{padding:0 12px 0 26px!important;max-width:none}
+.panel{margin:14px 14px 0;border-radius:32px;overflow:hidden;position:relative}
+.hero-p{margin-top:0}.hero-p>.w{padding-top:180px!important}
+.site-ftr{margin-top:56px;border-radius:40px 40px 0 0;overflow:hidden}
+.bp,.bo{border-radius:999px!important}.bp{box-shadow:0 10px 26px rgba(48,169,225,.32)}.bo{backdrop-filter:blur(6px)}
+.lg{background:#fff;border:1px solid #D8DEE2;border-radius:18px;padding:8px 10px;transition:border-color .2s}.lg:hover{border-color:#30A9E1}
+.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}.lift:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(15,25,53,.12);border-color:#30A9E1!important}
+.mod-dk,.mod-dk:hover{color:#fff!important}
+.ind{border-radius:999px!important;padding:0 18px!important;min-height:42px!important;margin:0!important;border:0!important}.ind.on{background:#30A9E1;color:#0F1935!important}
+.qb{border-radius:50%!important;background:#fff}
+@media (max-width:760px){.panel{margin:10px 8px 0;border-radius:24px}.site-hdr{width:calc(100% - 24px);top:8px;border-radius:20px}.hero-p>.w{padding-top:150px!important}.site-ftr{border-radius:28px 28px 0 0}}
+@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}}
+:focus-visible{outline:2px solid #30A9E1;outline-offset:3px}
+@media(max-width:960px){.nl{display:none!important}}@media(min-width:961px){.mb{display:none!important}}
+</style>
+</head>
+<body>
+<div style="font-family:'Open Sans',Arial,sans-serif;font-weight:300;color:#1A2020;background:#FFFFFF;font-size:16px;line-height:1.65">
+
+<div role="note" style="background:#30A9E1;color:#0F1935;font-size:13px;font-weight:700;text-align:center;padding:8px 16px;line-height:1.4">Redesign concept for a portfolio assessment. Not the official Detego Global website: visit <a href="https://www.detegoglobal.com/" style="color:#0F1935">detegoglobal.com</a></div>
+<!-- Utility bar -->
+<div class="dk" style="background:#0F1935;color:#D8DEE2;font-size:13px">
+<div class="w" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-top:9px;padding-bottom:9px">
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center"><span class="m" style="color:#30A9E1;font-size:11px">Events</span><a href="https://detegoglobal.com/events-calendar/" style="color:#fff;text-decoration:none">MSAB Nordic Workshop · Arlandastad, Sweden · 2–3 Dec 2026</a><span aria-hidden="true" style="opacity:.4">/</span><a href="https://detegoglobal.com/events-calendar/" style="color:#fff;text-decoration:none">Florida ICAC Conference · 14–16 Dec 2026</a></p>
+<p style="margin:0;display:flex;gap:18px"><a href="https://mcms.sharefile.com" style="color:#D8DEE2;text-decoration:none">Secure portal login</a><span>EN · ES · PT</span></p>
+</div>
+</div>
+
+<!-- Header -->
+<header class="dk site-hdr">
+<div class="w" style="display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:80px">
+<a href="index.html" aria-label="Detego Global home" style="display:flex"><img src="assets/detego-logo-white.svg" alt="Detego Global" style="height:28px;width:auto;display:block"></a>
+<nav class="nl" aria-label="Primary" style="display:flex;align-items:center;gap:30px;font-size:15px;font-weight:700">
+<div class="dd"><a href="#platform" style="display:inline-flex;align-items:center;gap:6px;padding:28px 0">Platform <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+<div class="dm" style="position:absolute;top:100%;left:-24px;width:720px;background:#fff;color:#1A2020;box-shadow:0 24px 60px rgba(11,21,48,.28);padding:28px;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-radius:24px;border:1px solid #D8DEE2">
+<div><p class="m" style="margin:0 0 10px;color:#525A5F">01 Acquire</p><p style="margin:0;display:grid;gap:8px;font-weight:700"><a href="https://detegoglobal.com/ballistic-imager/" style="color:#1A2020;text-decoration:none">Ballistic Imager</a><a href="field-triage.html" style="color:#1A2020;text-decoration:none">Field Triage</a><a href="https://detegoglobal.com/media-acquisition/" style="color:#1A2020;text-decoration:none">Media Acquisition</a><a href="https://detegoglobal.com/detego-md/" style="color:#1A2020;text-decoration:none">Detego MD</a><a href="https://detegoglobal.com/remote-acquisition/" style="color:#1A2020;text-decoration:none">Remote Acquisition</a></p></div>
+<div><p class="m" style="margin:0 0 10px;color:#525A5F">02 Analyse</p><p style="margin:0;display:grid;gap:8px;font-weight:700"><a href="https://detegoglobal.com/analyse-ai-plus/" style="color:#1A2020;text-decoration:none">Analyse AI+</a><a href="https://detegoglobal.com/fusion/" style="color:#1A2020;text-decoration:none">Fusion</a></p><p class="m" style="margin:22px 0 10px;color:#525A5F">03 Manage</p><p style="margin:0;display:grid;gap:8px;font-weight:700"><a href="https://detegoglobal.com/detego-case-manager-for-dfir/" style="color:#1A2020;text-decoration:none">Case Manager for DFIR</a><a href="https://detegoglobal.com/detego-case-manager-enterprise/" style="color:#1A2020;text-decoration:none">Case Manager Enterprise</a><a href="https://detegoglobal.com/endpoint-monitor/" style="color:#1A2020;text-decoration:none">Endpoint Monitor</a></p></div>
+<div style="background:#D8DEE2;padding:20px;border-radius:16px"><p class="m" style="margin:0 0 10px;color:#525A5F">Deploy</p><p style="margin:0;display:grid;gap:8px;font-weight:700"><a href="https://detegoglobal.com/rapid-deployment-kits/" style="color:#1A2020;text-decoration:none">Rapid deployment kits</a><a href="https://detegoglobal.com/military-deployment-packs/" style="color:#1A2020;text-decoration:none">Military deployment packs</a><a href="https://detegoglobal.com/kiosks/" style="color:#1A2020;text-decoration:none">Kiosks</a><a href="https://detegoglobal.com/mission-darkness/" style="color:#1A2020;text-decoration:none">Mission Darkness Faraday</a></p></div>
+</div></div>
+<a href="#missions">Solutions</a>
+<a href="https://detegoglobal.com/training/">Training</a>
+<a href="https://detegoglobal.com/resources/">Resources</a>
+<a href="#about">Company</a>
+</nav>
+<div style="display:flex;align-items:center;gap:20px">
+<a class="nl" href="https://detegoglobal.com/contact-us/" style="color:#fff;font-weight:700;font-size:15px;text-decoration:none">Contact</a>
+<a class="bp nl" href="https://detegoglobal.com/request-a-trial/">Request a trial</a>
+<button class="mb" type="button" id="menu-btn" aria-controls="mobile-menu" aria-label="Open menu" aria-expanded="false" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+</div>
+</div>
+<nav class="mb" id="mobile-menu" hidden aria-label="Mobile" style="border-top:1px solid rgba(255,255,255,.12);padding:8px 24px 24px;display:grid;font-weight:700">
+<a href="#platform" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Platform</a>
+<a href="field-triage.html" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Field Triage</a>
+<a href="#missions" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Solutions</a>
+<a href="https://detegoglobal.com/training/" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Training</a>
+<a href="https://detegoglobal.com/resources/" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Resources</a>
+<a href="#about" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Company</a>
+<a class="bp" href="https://detegoglobal.com/request-a-trial/" style="margin-top:18px;justify-content:center">Request a 30-day trial</a>
+</nav>
+</header>
+
+<main>
+<!-- Hero: photo-led, asymmetric -->
+<section aria-labelledby="hero-h" class="dk panel hero-p" style="background:#0F1935;color:#fff">
+<img src="assets/photo-operations-room.jpg" alt="Investigator reviewing digital evidence across several screens in an operations room" style="position:absolute;top:0;right:0;width:64%;height:100%;object-fit:cover;object-position:28% 40%">
+<div aria-hidden="true" style="position:absolute;inset:0;background:linear-gradient(90deg,#0F1935 0%,#0F1935 36%,rgba(15,25,53,.72) 52%,rgba(34,54,109,.18) 100%)"></div>
+<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay"><g stroke="#FFFFFF" stroke-opacity=".6" fill="none"><line x1="-10" y1="118" x2="46" y2="-14" vector-effect="non-scaling-stroke"/><line x1="58" y1="118" x2="96" y2="-14" vector-effect="non-scaling-stroke"/></g></svg>
+<div class="w" style="min-height:640px;display:flex;flex-direction:column;justify-content:center;padding-top:96px;padding-bottom:120px">
+<div style="max-width:600px">
+<p style="margin:0 0 14px;font-weight:700;font-size:clamp(18px,1.8vw,22px);color:#fff">The creators of the award-winning</p>
+<h1 id="hero-h" class="d" style="font-size:clamp(46px,8.6vw,124px)">Unified Investigations Platform</h1>
+<p style="margin:22px 0 0;font-size:20px;color:#D8DEE2">Digital Forensics <span aria-hidden="true" style="color:#30A9E1;padding:0 8px">|</span> Case Management</p>
+<div style="display:flex;flex-wrap:wrap;gap:14px;margin-top:40px">
+<a class="bp" href="https://detegoglobal.com/request-a-trial/">Request a Trial</a>
+<a class="bo" href="https://vimeo.com/896833843"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg>Watch video</a>
+</div>
+</div>
+</div>
+</section>
+
+<!-- Trusted by: real logos -->
+<section aria-labelledby="trust-h" style="background:#fff;border-bottom:1px solid #D8DEE2">
+<div class="w" style="padding-top:36px;padding-bottom:36px">
+<h2 id="trust-h" class="m" style="margin:0 0 18px;color:#525A5F">Our solutions are trusted by</h2>
+<ul style="list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px 20px;align-items:center">
+<li class="lg"><img src="assets/logo-us-army.png" alt="US Army" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-uk-mod.png" alt="UK Ministry of Defence" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-met-police.png" alt="Metropolitan Police" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-nca.png" alt="National Crime Agency" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-ctp.png" alt="Counter Terrorism Policing" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-us-dhs.png" alt="US Department of Homeland Security" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-nzdf.png" alt="New Zealand Defence Force" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-swedish-mod.png" alt="Swedish Ministry of Defence" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-cra.png" alt="Canada Revenue Agency" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-fdic.png" alt="FDIC" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-san-diego-icac.png" alt="San Diego ICAC" style="width:100%;height:76px;object-fit:contain"></li>
+<li class="lg"><img src="assets/logo-kent-police.png" alt="Kent Police" style="width:100%;height:76px;object-fit:contain"></li>
+</ul>
+</div>
+</section>
+
+<!-- Three routes in: asymmetric, photo + text -->
+<section aria-label="On-scene, lab-based and enterprise forensics" style="background:#fff">
+<div class="w" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px);display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:56px 72px;align-items:start">
+<article style="position:relative">
+<img src="assets/photo-law-enforcement.jpg" alt="Police officers reviewing digital evidence in a patrol vehicle" style="display:block;width:100%;aspect-ratio:4 / 3;object-fit:cover;object-position:35% 50%;border-radius:28px">
+<div style="background:#fff;margin:-80px 0 0 clamp(0px,6vw,64px);padding:32px;position:relative;border-radius:24px;box-shadow:0 24px 60px rgba(15,25,53,.14)">
+<h2 class="d" style="font-size:clamp(40px,4.4vw,58px)">On-Scene Digital Forensics</h2>
+<p style="margin:18px 0 0;font-size:17px">Digital Forensics isn’t just for the lab. Find out how we can help you get instant insights into digital evidence with our easy-to-use on-scene triage and evidence acquisition tools.</p>
+<a href="https://detegoglobal.com/solutions-for-on-scene-investigations/" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:700">Learn More <svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+</article>
+<div style="display:grid;gap:14px;padding-top:clamp(0px,6vw,88px)">
+<article class="lift" style="padding:36px;border:1px solid #D8DEE2;border-radius:28px">
+<h2 class="d" style="font-size:clamp(40px,4.4vw,58px)">Lab-Based Forensics</h2>
+<p style="margin:18px 0 0;font-size:17px">Enable lab-based teams to easily acquire and analyse digital evidence and leverage powerful automation tools to transform critical evidence into court-ready reports. Explore our all-in-one ecosystem for digital investigations.</p>
+<a href="https://detegoglobal.com/solutions-for-forensic-labs/" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:700">Learn More <svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</article>
+<article class="lift" style="padding:36px;border:1px solid #D8DEE2;border-radius:28px">
+<h2 class="d" style="font-size:clamp(40px,4.4vw,58px)">Enterprise Solutions</h2>
+<p style="margin:18px 0 0;font-size:17px">Bolster your defences with tailored endpoint monitoring, end-to-end case management and cutting-edge digital forensics tools built to meet the unique needs of your organisation.</p>
+<a href="https://detegoglobal.com/solutions-for-enterprises/" style="display:inline-flex;align-items:center;gap:8px;margin-top:20px;font-weight:700">Learn More <svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</article>
+</div>
+</div>
+</section>
+
+<!-- About: statement + why choose -->
+<section id="about" aria-labelledby="about-h" class="panel" style="background:#D8DEE2">
+<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none"><g stroke="#FFFFFF" fill="none"><line x1="70" y1="-10" x2="112" y2="80" vector-effect="non-scaling-stroke"/><line x1="-10" y1="92" x2="112" y2="58" vector-effect="non-scaling-stroke"/></g></svg>
+<div class="w" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)">
+<div style="display:flex;flex-wrap:wrap;gap:32px 72px;align-items:flex-start">
+<h2 id="about-h" class="d" style="flex:1 1 520px;min-width:0;font-size:clamp(48px,6vw,84px);max-width:760px">We help solve the security challenges of the 21st century</h2>
+<div style="flex:1 1 340px;min-width:0;font-size:17px;padding-top:8px">
+<p style="margin:0">We are Detego Global, the company behind award-winning digital forensics and case management solutions trusted by military, law enforcement, intelligence, and enterprise organisations around the world.</p>
+<p style="margin:16px 0 0">With the ever-increasing use of digital devices and the corresponding mass of data that’s created, our solutions have become the preferred choice for rapidly acquiring, analysing and acting on evidence and intelligence.</p>
+<a href="https://detegoglobal.com/about/" style="display:inline-flex;align-items:center;gap:8px;margin-top:22px;font-weight:700">About Detego Global <svg class="ar" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+</div>
+<h3 class="m" style="margin:72px 0 0;color:#22366D">Why choose Detego Global</h3>
+<dl style="margin:20px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px">
+<div class="lift" style="padding:30px;background:#fff;border-radius:24px;border:1px solid transparent"><dt class="f" style="font-size:52px;color:#22366D">20+ years</dt><dd style="margin:12px 0 0;font-size:15px">Over 20 years’ experience in empowering digital forensics investigations in more than 70 countries.</dd></div>
+<div class="lift" style="padding:30px;background:#fff;border-radius:24px;border:1px solid transparent"><dt class="f" style="font-size:52px;color:#22366D">Flexible</dt><dd style="margin:12px 0 0;font-size:15px">With built in flexibility, our solutions can be completely tailored to suit the needs, processes and procedures of any organisation.</dd></div>
+<div class="lift" style="padding:30px;background:#fff;border-radius:24px;border:1px solid transparent"><dt class="f" style="font-size:52px;color:#22366D">Patented</dt><dd style="margin:12px 0 0;font-size:15px">Patented technology that is trusted by some of the world’s biggest enterprises, elite military units and law enforcement teams.</dd></div>
+<div class="lift" style="padding:30px;background:#fff;border-radius:24px;border:1px solid transparent"><dt class="f" style="font-size:52px;color:#22366D">6 offices</dt><dd style="margin:12px 0 0;font-size:15px">Dedicated support from 6 global offices and a network of 70 partners around the world.</dd></div>
+</dl>
+</div>
+</section>
+
+<!-- Platform: editorial index -->
+<section id="platform" aria-labelledby="platform-h" style="background:#fff">
+<div class="w" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px);display:flex;flex-wrap:wrap;gap:40px 80px">
+<div style="flex:1 1 320px;min-width:0;position:sticky;top:120px;align-self:flex-start">
+<h2 id="platform-h" class="d" style="font-size:clamp(38px,3.6vw,54px)">The Award-winning Detego Digital Forensics Platform Includes</h2>
+<p style="margin:22px 0 0;font-size:17px">The all-in-one platform that enables users to rapidly extract, analyse and report on critical evidence from 1,000s of devices.</p>
+<p style="margin:16px 0 0;font-size:15px;color:#525A5F">Detego is built with ease-of-use in mind and requires minimal training. It can be operated by non-technical users in both lab and field-based environments.</p>
+<a class="bp" href="https://detegoglobal.com/unified-digital-forensics-platform/" style="margin-top:28px;color:#0F1935">Discover the platform</a>
+</div>
+<ol style="flex:999 1 600px;min-width:0;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px">
+<li style="display:flex"><a class="row lift" href="https://detegoglobal.com/ballistic-imager/" style="align-items:flex-start;padding:28px;border:1px solid #D8DEE2;border-radius:24px;width:100%;box-sizing:border-box"><span style="display:grid;gap:10px;width:100%"><strong class="f" style="font-size:32px;font-weight:400;color:#22366D">Ballistic Imager</strong><span style="font-size:15px">The world’s fastest forensic imaging tool with patented technology that enables you to rapidly secure data from computers, laptops and servers up to 8x faster than the average.</span></span><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none;margin-top:8px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+<li style="display:flex"><a class="row lift mod-dk" href="field-triage.html" style="align-items:flex-start;padding:28px;background:#0F1935;border:1px solid #0F1935;border-radius:24px;width:100%;box-sizing:border-box"><span style="display:grid;gap:10px;width:100%"><strong class="f" style="font-size:32px;font-weight:400;color:#30A9E1">Field Triage</strong><span style="font-size:15px;color:#D8DEE2">A portable tool with patented technology that’s perfect for investigating data on computers, laptops, servers and loose media. It empowers frontline teams by identifying and alerting them about data related to investigations through a red-amber-green visual alert system.</span></span><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none;margin-top:8px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+<li style="display:flex"><a class="row lift" href="https://detegoglobal.com/media-acquisition/" style="align-items:flex-start;padding:28px;border:1px solid #D8DEE2;border-radius:24px;width:100%;box-sizing:border-box"><span style="display:grid;gap:10px;width:100%"><strong class="f" style="font-size:32px;font-weight:400;color:#22366D">Media Acquisition</strong><span style="font-size:15px">An intuitive tool that enables the simultaneous acquisition and analysis of data from multiple devices, with live previews of the data being captured.</span></span><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none;margin-top:8px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+<li style="display:flex"><a class="row lift" href="https://detegoglobal.com/detego-md/" style="align-items:flex-start;padding:28px;border:1px solid #D8DEE2;border-radius:24px;width:100%;box-sizing:border-box"><span style="display:grid;gap:10px;width:100%"><strong class="f" style="font-size:32px;font-weight:400;color:#22366D">Detego MD</strong><span style="font-size:15px">Forensically secure and analyse data from tens of thousands of phone models, over 2,000 apps, JTAG boards, SIM cards, drones and smart, IoT enabled devices.</span></span><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none;margin-top:8px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+<li style="display:flex"><a class="row lift" href="https://detegoglobal.com/remote-acquisition/" style="align-items:flex-start;padding:28px;border:1px solid #D8DEE2;border-radius:24px;width:100%;box-sizing:border-box"><span style="display:grid;gap:10px;width:100%"><strong class="f" style="font-size:32px;font-weight:400;color:#22366D">Remote Acquisition</strong><span style="font-size:15px">A lightweight network agent that can be deployed in covert or normal mode to capture data from devices connected to a network.</span></span><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none;margin-top:8px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+<li style="display:flex"><a class="row lift" href="https://detegoglobal.com/fusion/" style="align-items:flex-start;padding:28px;border:1px solid #D8DEE2;border-radius:24px;width:100%;box-sizing:border-box"><span style="display:grid;gap:10px;width:100%"><strong class="f" style="font-size:32px;font-weight:400;color:#22366D">Fusion</strong><span style="font-size:15px">This tool enables investigators to leverage AI-powered link-building capabilities to uncover connections between people, places, devices and cases.</span></span><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none;margin-top:8px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+<li style="display:flex"><a class="row lift" href="https://detegoglobal.com/analyse-ai-plus/" style="align-items:flex-start;padding:28px;border:1px solid #D8DEE2;border-radius:24px;width:100%;box-sizing:border-box"><span style="display:grid;gap:10px;width:100%"><strong class="f" style="font-size:32px;font-weight:400;color:#22366D">Analyse AI+</strong><span style="font-size:15px">Detego Analyse AI+ integrates all forensic acquisitions and leverages powerful AI analytics and automation to provide in-depth analysis, intelligence and court-ready reports.</span></span><svg class="ar" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true" style="flex:none;margin-top:8px"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a></li>
+</ol>
+</div>
+</section>
+
+<!-- Solutions by industry: photo + tabs -->
+<section id="missions" aria-labelledby="missions-h" class="dk panel" style="background:#0F1935;color:#fff">
+<div style="display:flex;flex-wrap:wrap">
+<div style="flex:1 1 520px;min-width:0;position:relative;min-height:440px">
+<img id="ind-img" src="assets/photo-military.jpg" alt="Soldier using a rugged laptop in the field" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 50%">
+</div>
+<div style="flex:1 1 520px;min-width:0;padding:clamp(48px,6vw,96px) clamp(24px,5vw,80px)">
+<h2 id="missions-h" class="d" style="font-size:clamp(44px,5vw,68px)">Solutions by Industry</h2>
+<div role="group" aria-label="Choose an industry" style="display:inline-flex;flex-wrap:wrap;gap:4px;margin-top:28px;padding:5px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:26px">
+<button class="ind" type="button" data-i="0" aria-pressed="false">Enterprises</button><button class="ind on" type="button" data-i="1" aria-pressed="true">Military</button><button class="ind" type="button" data-i="2" aria-pressed="false">Law Enforcement</button><button class="ind" type="button" data-i="3" aria-pressed="false">Intelligence Agencies</button>
+</div>
+<div aria-live="polite">
+<p id="ind-body" style="margin:32px 0 0;font-size:21px;line-height:1.55;color:#fff;max-width:520px"></p>
+<a id="ind-link" href="https://detegoglobal.com/solutions-for-military/" style="display:inline-flex;align-items:center;gap:8px;margin-top:28px;font-weight:700;color:#30A9E1"><span id="ind-link-t">Solutions for military</span> <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></a>
+</div>
+<p style="margin:48px 0 0;font-size:14px;color:#D8DEE2">Also: <a href="https://detegoglobal.com/solutions-for-forensic-labs/" style="color:#fff">Forensic labs</a> · <a href="https://detegoglobal.com/solutions-for-border-control-teams/" style="color:#fff">Border control</a> · <a href="https://detegoglobal.com/solutions-for-icac-csam-and-iioc-investigators/" style="color:#fff">ICAC, CSAM and IIOC</a> · <a href="https://detegoglobal.com/solutions-for-probation-and-offender-management-teams/" style="color:#fff">Probation</a> · <a href="https://detegoglobal.com/solutions-for-ediscovery-and-legal-professionals/" style="color:#fff">eDiscovery and legal</a></p>
+</div>
+</div>
+</section>
+
+<!-- What our customers say: one at a time -->
+<section aria-labelledby="quotes-h" style="background:#fff">
+<div class="w" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px)">
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px">
+<h2 id="quotes-h" class="d" style="font-size:clamp(44px,5vw,68px)">What our customers say</h2>
+<div style="display:flex;align-items:center;gap:10px">
+<span id="q-pos" style="font-size:14px;color:#525A5F;margin-right:8px"></span>
+<button class="qb" type="button" id="q-prev" aria-label="Previous testimonial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M19 12H5"/><path d="m12 19-7-7 7-7"/></svg></button>
+<button class="qb" type="button" id="q-next" aria-label="Next testimonial"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg></button>
+</div>
+</div>
+<figure style="margin:44px 0 0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 clamp(16px,3vw,40px);background:#D8DEE2;border-radius:32px;padding:clamp(28px,5vw,64px)" aria-live="polite">
+<span class="f" aria-hidden="true" style="font-size:clamp(96px,12vw,180px);line-height:.8;color:#30A9E1">“</span>
+<div>
+<blockquote style="margin:0"><p style="margin:0;font-size:clamp(20px,2.1vw,28px);font-weight:300;line-height:1.45;color:#22366D;max-width:920px" id="q-text"></p></blockquote>
+<figcaption style="margin-top:28px;font-size:15px"><strong id="q-role"></strong><br><span id="q-org" style="color:#525A5F"></span></figcaption>
+</div>
+</figure>
+</div>
+</section>
+
+<!-- Certifications and awards -->
+<section aria-labelledby="awards-h" style="background:#fff;border-top:1px solid #D8DEE2">
+<div class="w" style="padding-top:clamp(56px,7vw,96px);padding-bottom:clamp(56px,7vw,96px);display:flex;flex-wrap:wrap;gap:32px 64px;align-items:center">
+<div style="flex:1 1 300px;min-width:0">
+<h2 id="awards-h" class="d" style="font-size:clamp(40px,4.4vw,58px)">Certifications and awards</h2>
+<p style="margin:16px 0 0;font-size:15px;color:#525A5F">Cyber Essentials · JOSCAR registered · City &amp; Guilds Assured · Active community member of the Accelerated Capability Environment (ACE) network</p>
+</div>
+<ul style="flex:999 1 560px;min-width:0;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:24px;align-items:center">
+<li class="lift" style="background:#fff;border:1px solid #D8DEE2;border-radius:24px;padding:18px"><img src="assets/award-security-innovation.png" alt="Security and Policing Innovation Award winner" style="width:100%;height:130px;object-fit:contain"></li>
+<li class="lift" style="background:#fff;border:1px solid #D8DEE2;border-radius:24px;padding:18px"><img src="assets/award-security-innovation-finalist.png" alt="Security Innovation Award finalist" style="width:100%;height:130px;object-fit:contain"></li>
+<li class="lift" style="background:#fff;border:1px solid #D8DEE2;border-radius:24px;padding:18px"><img src="assets/award-sc-trust-finalist.png" alt="SC Awards Trust Award finalist" style="width:100%;height:130px;object-fit:contain"></li>
+<li class="lift" style="background:#fff;border:1px solid #D8DEE2;border-radius:24px;padding:18px"><img src="assets/award-sc-excellence-finalist.png" alt="SC Awards Excellence Award finalist" style="width:100%;height:130px;object-fit:contain"></li>
+</ul>
+</div>
+</section>
+
+<!-- FAQ -->
+<section aria-labelledby="faq-h" class="panel" style="background:#D8DEE2">
+<div class="w" style="padding-top:clamp(72px,9vw,120px);padding-bottom:clamp(72px,9vw,120px);display:flex;flex-wrap:wrap;gap:40px 80px">
+<h2 id="faq-h" class="d" style="flex:1 1 300px;min-width:0;font-size:clamp(44px,5vw,68px)">Frequently asked questions</h2>
+<div style="flex:999 1 560px;min-width:0;display:grid;gap:12px;align-content:start">
+<details open style="background:#fff;border-radius:20px;padding:0 26px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0"><h3 style="margin:0;font-size:19px">What does Detego Global do?</h3><svg class="pl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p style="margin:0 0 24px;max-width:680px">We are Detego Global, the company behind award-winning digital forensics and case management solutions trusted by military, law enforcement, intelligence, and enterprise organisations around the world.</p></details>
+<details style="background:#fff;border-radius:20px;padding:0 26px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0"><h3 style="margin:0;font-size:19px">What can the Detego platform extract data from?</h3><svg class="pl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p style="margin:0 0 24px;max-width:680px">Rapidly extract, analyse and report on critical data from 1,000s of devices including computers, phones, smart devices, drones, and loose media, and tap into data and insights from 1,000s of apps.</p></details>
+<details style="background:#fff;border-radius:20px;padding:0 26px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0"><h3 style="margin:0;font-size:19px">Can non-technical users operate Detego?</h3><svg class="pl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p style="margin:0 0 24px;max-width:680px">Detego is built with ease-of-use in mind and requires minimal training. It can be operated by non-technical users in both lab and field-based environments.</p></details>
+<details style="background:#fff;border-radius:20px;padding:0 26px"><summary style="display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0"><h3 style="margin:0;font-size:19px">Where are Detego’s teams based?</h3><svg class="pl" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg></summary><p style="margin:0 0 24px;max-width:680px">Our teams are based in the United Kingdom, the United States, South Africa, Dubai and Kenya, with dedicated support from 6 global offices and a network of 70 partners around the world.</p></details>
+</div>
+</div>
+</section>
+
+<!-- Final CTA -->
+<section aria-labelledby="cta-h" class="dk panel" style="background:#22366D;color:#fff">
+<svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay"><g stroke="#FFFFFF" stroke-opacity=".6" fill="none"><line x1="-10" y1="30" x2="112" y2="96" vector-effect="non-scaling-stroke"/><line x1="64" y1="-10" x2="88" y2="112" vector-effect="non-scaling-stroke"/></g></svg>
+<div class="w" style="padding-top:clamp(72px,8vw,112px);padding-bottom:clamp(72px,8vw,112px);display:flex;flex-wrap:wrap;gap:32px 64px;align-items:center;justify-content:space-between">
+<div style="flex:1 1 540px;min-width:0"><h2 id="cta-h" class="d" style="font-size:clamp(52px,6.6vw,96px)">See How Detego Can Work For You</h2>
+<p style="margin:20px 0 0;max-width:520px;color:#D8DEE2;font-size:18px">Request a fully functional 30-day trial of the Unified Digital Forensics Platform, or get in touch with our team.</p></div>
+<div style="flex:0 1 320px;display:grid;gap:12px">
+<a class="bp" href="https://detegoglobal.com/request-a-trial/" style="justify-content:center">Request a Trial</a>
+<a class="bo" href="https://detegoglobal.com/contact-us/" style="justify-content:center">Contact Us</a>
+</div>
+</div>
+</section>
+</main>
+
+<!-- Footer -->
+<footer class="dk site-ftr" style="background:#0F1935;color:#D8DEE2;font-size:14px">
+<div class="w" style="padding-top:72px;padding-bottom:32px">
+<div style="display:flex;flex-wrap:wrap;gap:40px 56px">
+<div style="flex:1 1 280px;min-width:0">
+<img src="assets/detego-logo-white.svg" alt="Detego Global" style="height:48px;width:auto;display:block">
+<p style="margin:20px 0 0;max-width:320px">Award-winning digital forensics, case management and endpoint monitoring for military, law enforcement, intelligence and corporate investigators.</p>
+<div style="display:flex;gap:8px;margin-top:22px">
+<a href="https://www.linkedin.com/company/detegoforensics" aria-label="Detego Global on LinkedIn" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+<a href="https://www.youtube.com/channel/UCsJHmT0eSe9pZZ10zGCWKLQ" aria-label="Detego Global on YouTube" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+<a href="https://twitter.com/detegoforensics" aria-label="Detego Global on X" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4 4 20"/></svg></a>
+<a href="https://www.facebook.com/profile.php?id=100069245230245" aria-label="Detego Global on Facebook" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+<a href="https://www.instagram.com/detego_global/" aria-label="Detego Global on Instagram" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+</div>
+</div>
+<nav aria-label="Footer" style="flex:999 1 640px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px">
+<div><p class="m" style="margin:0 0 14px;color:#30A9E1">Software</p><p style="margin:0;display:grid;gap:10px"><a href="#platform" style="color:#D8DEE2;text-decoration:none">Unified Platform</a><a href="field-triage.html" style="color:#D8DEE2;text-decoration:none">Field Triage</a><a href="https://detegoglobal.com/ballistic-imager/" style="color:#D8DEE2;text-decoration:none">Ballistic Imager</a><a href="https://detegoglobal.com/analyse-ai-plus/" style="color:#D8DEE2;text-decoration:none">Analyse AI+</a><a href="https://detegoglobal.com/detego-case-manager-for-dfir/" style="color:#D8DEE2;text-decoration:none">Case Manager</a><a href="https://detegoglobal.com/endpoint-monitor/" style="color:#D8DEE2;text-decoration:none">Endpoint Monitor</a></p></div>
+<div><p class="m" style="margin:0 0 14px;color:#30A9E1">Hardware</p><p style="margin:0;display:grid;gap:10px"><a href="https://detegoglobal.com/rapid-deployment-kits/" style="color:#D8DEE2;text-decoration:none">Rapid Deployment Kit</a><a href="https://detegoglobal.com/military-deployment-packs/" style="color:#D8DEE2;text-decoration:none">Military Deployment Kit</a><a href="https://detegoglobal.com/kiosks/" style="color:#D8DEE2;text-decoration:none">Detego Kiosk</a><a href="https://detegoglobal.com/mission-darkness/" style="color:#D8DEE2;text-decoration:none">Mission Darkness</a></p></div>
+<div><p class="m" style="margin:0 0 14px;color:#30A9E1">Company</p><p style="margin:0;display:grid;gap:10px"><a href="https://detegoglobal.com/about/" style="color:#D8DEE2;text-decoration:none">About</a><a href="https://detegoglobal.com/our-partners/" style="color:#D8DEE2;text-decoration:none">Partners</a><a href="https://detegoglobal.com/careers/" style="color:#D8DEE2;text-decoration:none">Careers</a><a href="https://detegoglobal.com/newsroom/" style="color:#D8DEE2;text-decoration:none">Newsroom</a><a href="https://detegoglobal.com/events-calendar/" style="color:#D8DEE2;text-decoration:none">Events</a><a href="https://detegoglobal.com/our-csr-initiatives/" style="color:#D8DEE2;text-decoration:none">CSR</a></p></div>
+<div><p class="m" style="margin:0 0 14px;color:#30A9E1">Offices</p><address style="font-style:normal;display:grid;gap:12px"><span><strong style="color:#fff">UK HQ</strong><br>Unit 3 Foundry Court, Foundry Lane, Horsham RH13 5PY</span><span><strong style="color:#fff">Global office</strong><br>Johannesburg, South Africa</span><span>Washington D.C. · Dubai · Nairobi</span></address></div>
+</nav>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px">
+<p style="margin:0">© 2026 Mobile Content Management Solutions (MCMS) Limited, trading as Detego Global.</p>
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:8px 20px"><a href="https://detegoglobal.com/terms-conditions/" style="color:#D8DEE2">Terms</a><a href="https://detegoglobal.com/privacy-policy/" style="color:#D8DEE2">Privacy</a><a href="https://detegoglobal.com/cookie-policy/" style="color:#D8DEE2">Cookies</a><a href="https://detegoglobal.com/modern-slavery-statement/" style="color:#D8DEE2">Modern slavery statement</a><a href="https://detegoglobal.com/cisa-secure-software-development-attestation-form/" style="color:#D8DEE2">CISA attestation</a></p>
+</div>
+<p style="margin:20px 0 0;font-size:12px;color:#959FA4">Redesign concept for assessment purposes. Not the live Detego Global website.</p>
+</div>
+</footer>
+</div>
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),m=document.getElementById('mobile-menu');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');var h=document.querySelector('.site-hdr');if(h)h.classList.toggle('open',o);});})();
+</script>
+<script>
+const OPS = 'assets/photo-operations-room.jpg', POL = 'assets/photo-law-enforcement.jpg', MIL = 'assets/photo-military.jpg';
+    const ms = [
+      { name: 'Enterprises', short: 'enterprises', body: 'Bespoke digital forensics, case management and endpoint monitoring solutions to help corporate investigators take any threat head-on', href: 'https://detegoglobal.com/solutions-for-enterprises/', img: OPS, alt: 'Analyst working across several monitors', pos: '20% 40%' },
+      { name: 'Military', short: 'military', body: 'Accurate, easy-to-use digital forensics tools that deliver outstanding results even when deployed in the harshest of conditions', href: 'https://detegoglobal.com/solutions-for-military/', img: MIL, alt: 'Soldier using a rugged laptop in the field', pos: '50% 50%' },
+      { name: 'Law Enforcement', short: 'law enforcement', body: 'Innovative tools that enable law enforcement teams to deliver justice faster by accessing critical evidence from a range of devices', href: 'https://detegoglobal.com/solutions-for-law-enforcement-teams/', img: POL, alt: 'Police officers reviewing evidence on a laptop', pos: '30% 50%' },
+      { name: 'Intelligence Agencies', short: 'intelligence agencies', body: 'Covert tools to enable agency operatives to access critical evidence and intelligence on-scene and in lab-based environments', href: 'https://detegoglobal.com/solutions-for-intelligence-agencies/', img: OPS, alt: 'Operations room with analysts at their screens', pos: '75% 50%' }
+    ];
+    const qs = [
+      { text: 'The OCR capability of Detego on images has been fantastic! We are finding a lot of chats being screenshotted which we are then able to find through keyword searches, often discovering evidence of activity denied in the interview.', role: 'Senior Manager Cyber and Technology', org: 'Harod Associates Limited' },
+      { text: 'I just wanted to pass some news onto you. I went out to a search warrant this morning and did our first deployment of Detego on our suspect’s up and running computer. Not only did I find the material needed, but it pulled the username and passwords matching the cyber tip in no time at all. Thank you again for your help through purchasing and training. I think we will be using this tool for quite some time.', role: 'Chief Forensic Investigator', org: 'Internet Crimes Against Children Taskforce (ICAC)' },
+      { text: 'With minimal training on Detego Ballistic and Field Triage kits, field teams were able to do this in a timely and standardised fashion. Detego Field Triage and Ballistic Imager are solid tools for tactical media exploitation and are also very user friendly.', role: 'Member', org: 'Swedish MOD Exploitation unit' }
+    ];
+    
+(function(){var bs=document.querySelectorAll('.ind'),img=document.getElementById('ind-img'),body=document.getElementById('ind-body'),link=document.getElementById('ind-link'),lt=document.getElementById('ind-link-t');
+function show(i){var m=ms[i];img.src=m.img;img.alt=m.alt;img.style.objectPosition=m.pos;body.textContent=m.body;link.href=m.href;lt.textContent='Solutions for '+m.short;bs.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-pressed',k===i?'true':'false')});}
+bs.forEach(function(b,k){b.addEventListener('click',function(){show(k)})});show(1);
+var q=0,qt=document.getElementById('q-text'),qr=document.getElementById('q-role'),qo=document.getElementById('q-org'),qp=document.getElementById('q-pos');
+function sq(){qt.textContent=qs[q].text;qr.textContent=qs[q].role;qo.textContent=qs[q].org;qp.textContent=(q+1)+' / '+qs.length}
+document.getElementById('q-prev').addEventListener('click',function(){q=(q+qs.length-1)%qs.length;sq()});
+document.getElementById('q-next').addEventListener('click',function(){q=(q+1)%qs.length;sq()});sq();})();
+</script>
+
+<script>
+(function(){var h=document.querySelector('.site-hdr');if(h){var f=function(){h.classList.toggle('scrolled',window.scrollY>40)};f();window.addEventListener('scroll',f,{passive:true});}
+if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('main > section:not(:first-child), .lift');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(el){el.classList.add('rv');io.observe(el)});})();
+</script>
+</body>
+</html>

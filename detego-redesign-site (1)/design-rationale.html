@@ -1,0 +1,287 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Detego Global redesign: design rationale</title>
+<link rel="icon" href="assets/detego-logo-white.svg">
+<style>
+@font-face{font-family:'Bebas Neue';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/bebas-neue-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:300;font-display:swap;src:url(assets/fonts/open-sans-latin-300-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/open-sans-latin-400-normal.woff2) format('woff2')}
+@font-face{font-family:'Open Sans';font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/open-sans-latin-700-normal.woff2) format('woff2')}
+</style>
+<style>
+body{margin:0;background:#FFFFFF}
+a{color:#22366D}a:hover{color:#30A9E1}
+.d,.f{font-family:Rift,'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92;margin:0}.d{color:#22366D}.dk .d,.dk h3{color:#30A9E1}strong,b{font-weight:700}
+.m{font-family:'Open Sans',Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box;position:relative}
+.bp{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;background:#30A9E1;color:#0F1935;font-weight:700;font-size:15px;text-decoration:none;border-radius:2px;transition:background .2s}.bp:hover{background:#FFFFFF;color:#0F1935}
+.bo{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 22px;border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;font-size:15px;text-decoration:none;border-radius:2px}.bo:hover{border-color:#30A9E1;color:#30A9E1}
+.nl a{color:#fff;text-decoration:none}.nl a:hover{color:#30A9E1}
+.dd{position:relative}.dm{display:none}.dd:hover .dm,.dd:focus-within .dm{display:grid}
+.row{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-top:1px solid #D8DEE2;text-decoration:none;color:#1A2020}.row:hover{color:#22366D}.row:hover .ar{transform:translateX(4px);color:#30A9E1}.ar{transition:transform .2s}
+.tab{all:unset;box-sizing:border-box;cursor:pointer;display:flex;justify-content:space-between;align-items:center;width:100%;min-height:52px;padding:0 18px;border-left:2px solid #959FA4;font:700 16px 'Open Sans',sans-serif;color:#525A5F}.tab:hover{color:#22366D}
+.tab.on{border-left-color:#30A9E1;background:#fff;color:#1A2020}
+summary{cursor:pointer;list-style:none}summary::-webkit-details-marker{display:none}details[open] .pl{transform:rotate(45deg)}.pl{transition:transform .2s}
+.lg img{display:block;filter:grayscale(1);opacity:.75;mix-blend-mode:multiply;transition:filter .25s,opacity .25s}.lg:hover img{filter:none;opacity:1}
+.ind{all:unset;box-sizing:border-box;cursor:pointer;min-height:48px;display:inline-flex;align-items:center;font:700 15px 'Open Sans',sans-serif;color:#D8DEE2;border-bottom:2px solid transparent;margin-bottom:-1px}.ind:hover{color:#fff}.ind.on{color:#30A9E1;border-bottom-color:#30A9E1}
+.qb{all:unset;box-sizing:border-box;cursor:pointer;width:48px;height:48px;display:inline-flex;align-items:center;justify-content:center;border:1px solid #959FA4;color:#22366D}.qb:hover{border-color:#22366D;background:#D8DEE2}
+
+html{scroll-behavior:smooth}
+.site-hdr{position:sticky;top:12px;z-index:60;width:calc(100% - 56px);max-width:1340px;margin:14px auto -100px;border-radius:24px;background:rgba(15,25,53,.62);-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.16);box-shadow:0 12px 32px rgba(15,25,53,.18);transition:background .3s,box-shadow .3s}
+.site-hdr.open{background:rgba(15,25,53,.97)!important}.c p.d{color:#22366D}
+.site-hdr.scrolled{background:rgba(15,25,53,.84);box-shadow:0 16px 40px rgba(15,25,53,.28)}
+.site-hdr>.w{padding:0 12px 0 26px!important;max-width:none}
+.panel{margin:14px 14px 0;border-radius:32px;overflow:hidden;position:relative}
+.hero-p{margin-top:0}.hero-p>.w{padding-top:180px!important}
+.site-ftr{margin-top:56px;border-radius:40px 40px 0 0;overflow:hidden}
+.bp,.bo{border-radius:999px!important}.bp{box-shadow:0 10px 26px rgba(48,169,225,.32)}.bo{backdrop-filter:blur(6px)}
+.lg{background:#fff;border:1px solid #D8DEE2;border-radius:18px;padding:8px 10px;transition:border-color .2s}.lg:hover{border-color:#30A9E1}
+.lift{transition:transform .25s ease,box-shadow .25s ease,border-color .25s}.lift:hover{transform:translateY(-4px);box-shadow:0 20px 44px rgba(15,25,53,.12);border-color:#30A9E1!important}
+.mod-dk,.mod-dk:hover{color:#fff!important}
+.ind{border-radius:999px!important;padding:0 18px!important;min-height:42px!important;margin:0!important;border:0!important}.ind.on{background:#30A9E1;color:#0F1935!important}
+.qb{border-radius:50%!important;background:#fff}
+@media (max-width:760px){.panel{margin:10px 8px 0;border-radius:24px}.site-hdr{width:calc(100% - 24px);top:8px;border-radius:20px}.hero-p>.w{padding-top:150px!important}.site-ftr{border-radius:28px 28px 0 0}}
+@media (prefers-reduced-motion:no-preference){.rv{opacity:0;transform:translateY(22px);transition:opacity .7s ease,transform .7s ease}.rv.in{opacity:1;transform:none}}
+:focus-visible{outline:2px solid #30A9E1;outline-offset:3px}
+@media(max-width:960px){.nl{display:none!important}}@media(min-width:961px){.mb{display:none!important}}
+body{margin:0;background:#FFFFFF}
+a{color:#22366D}a:hover{color:#30A9E1}
+.d,.f{font-family:Rift,'Bebas Neue',Impact,sans-serif;font-weight:400;letter-spacing:.01em;line-height:.92;margin:0}.d{color:#22366D}.dk .d,.dk h3{color:#30A9E1}strong,b{font-weight:700}
+.m{font-family:'Open Sans',Arial,sans-serif;font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4vw,48px);box-sizing:border-box;position:relative}
+.s{padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px);border-top:1px solid #D8DEE2}
+.g{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:20px}
+.c{background:#fff;padding:28px;border:1px solid #D8DEE2;border-radius:24px}.c h3{margin:0 0 8px;font-size:18px;color:#1A2020}.c p{margin:0;color:#525A5F;font-size:15px}
+.sec{display:flex;flex-wrap:wrap;gap:24px 64px;margin-bottom:44px;align-items:flex-end}
+table{border-collapse:collapse;width:100%;font-size:15px}th,td{text-align:left;vertical-align:top;padding:16px 18px;border-bottom:1px solid #D8DEE2}th{background:#0F1935;color:#fff;font-weight:700}
+</style>
+</head>
+<body>
+<div style="font-family:'Open Sans',Arial,sans-serif;font-weight:300;color:#1A2020;background:#FFFFFF;font-size:16px;line-height:1.65">
+<div role="note" style="background:#30A9E1;color:#0F1935;font-size:13px;font-weight:700;text-align:center;padding:8px 16px;line-height:1.4">Redesign concept for a portfolio assessment. Not the official Detego Global website: visit <a href="https://www.detegoglobal.com/" style="color:#0F1935">detegoglobal.com</a></div>
+<!-- Utility bar -->
+<div class="dk" style="background:#0F1935;color:#D8DEE2;font-size:13px">
+<div class="w" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;padding-top:9px;padding-bottom:9px">
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center"><span class="m" style="color:#30A9E1;font-size:11px">Events</span><a href="https://detegoglobal.com/events-calendar/" style="color:#fff;text-decoration:none">MSAB Nordic Workshop · Arlandastad, Sweden · 2–3 Dec 2026</a><span aria-hidden="true" style="opacity:.4">/</span><a href="https://detegoglobal.com/events-calendar/" style="color:#fff;text-decoration:none">Florida ICAC Conference · 14–16 Dec 2026</a></p>
+<p style="margin:0;display:flex;gap:18px"><a href="https://mcms.sharefile.com" style="color:#D8DEE2;text-decoration:none">Secure portal login</a><span>EN · ES · PT</span></p>
+</div>
+</div>
+
+<!-- Header -->
+<header class="dk site-hdr">
+<div class="w" style="display:flex;align-items:center;justify-content:space-between;gap:32px;min-height:80px">
+<a href="index.html" aria-label="Detego Global home" style="display:flex"><img src="assets/detego-logo-white.svg" alt="Detego Global" style="height:28px;width:auto;display:block"></a>
+<nav class="nl" aria-label="Primary" style="display:flex;align-items:center;gap:30px;font-size:15px;font-weight:700">
+<div class="dd"><a href="index.html#platform" style="display:inline-flex;align-items:center;gap:6px;padding:28px 0">Platform <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></a>
+<div class="dm" style="position:absolute;top:100%;left:-24px;width:720px;background:#fff;color:#1A2020;box-shadow:0 24px 60px rgba(11,21,48,.28);padding:28px;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;border-radius:24px;border:1px solid #D8DEE2">
+<div><p class="m" style="margin:0 0 10px;color:#525A5F">01 Acquire</p><p style="margin:0;display:grid;gap:8px;font-weight:700"><a href="https://detegoglobal.com/ballistic-imager/" style="color:#1A2020;text-decoration:none">Ballistic Imager</a><a href="field-triage.html" style="color:#1A2020;text-decoration:none">Field Triage</a><a href="https://detegoglobal.com/media-acquisition/" style="color:#1A2020;text-decoration:none">Media Acquisition</a><a href="https://detegoglobal.com/detego-md/" style="color:#1A2020;text-decoration:none">Detego MD</a><a href="https://detegoglobal.com/remote-acquisition/" style="color:#1A2020;text-decoration:none">Remote Acquisition</a></p></div>
+<div><p class="m" style="margin:0 0 10px;color:#525A5F">02 Analyse</p><p style="margin:0;display:grid;gap:8px;font-weight:700"><a href="https://detegoglobal.com/analyse-ai-plus/" style="color:#1A2020;text-decoration:none">Analyse AI+</a><a href="https://detegoglobal.com/fusion/" style="color:#1A2020;text-decoration:none">Fusion</a></p><p class="m" style="margin:22px 0 10px;color:#525A5F">03 Manage</p><p style="margin:0;display:grid;gap:8px;font-weight:700"><a href="https://detegoglobal.com/detego-case-manager-for-dfir/" style="color:#1A2020;text-decoration:none">Case Manager for DFIR</a><a href="https://detegoglobal.com/detego-case-manager-enterprise/" style="color:#1A2020;text-decoration:none">Case Manager Enterprise</a><a href="https://detegoglobal.com/endpoint-monitor/" style="color:#1A2020;text-decoration:none">Endpoint Monitor</a></p></div>
+<div style="background:#D8DEE2;padding:20px;border-radius:16px"><p class="m" style="margin:0 0 10px;color:#525A5F">Deploy</p><p style="margin:0;display:grid;gap:8px;font-weight:700"><a href="https://detegoglobal.com/rapid-deployment-kits/" style="color:#1A2020;text-decoration:none">Rapid deployment kits</a><a href="https://detegoglobal.com/military-deployment-packs/" style="color:#1A2020;text-decoration:none">Military deployment packs</a><a href="https://detegoglobal.com/kiosks/" style="color:#1A2020;text-decoration:none">Kiosks</a><a href="https://detegoglobal.com/mission-darkness/" style="color:#1A2020;text-decoration:none">Mission Darkness Faraday</a></p></div>
+</div></div>
+<a href="index.html#missions">Solutions</a>
+<a href="https://detegoglobal.com/training/">Training</a>
+<a href="https://detegoglobal.com/resources/">Resources</a>
+<a href="index.html#about">Company</a>
+</nav>
+<div style="display:flex;align-items:center;gap:20px">
+<a class="nl" href="https://detegoglobal.com/contact-us/" style="color:#fff;font-weight:700;font-size:15px;text-decoration:none">Contact</a>
+<a class="bp nl" href="https://detegoglobal.com/request-a-trial/">Request a trial</a>
+<button class="mb" type="button" id="menu-btn" aria-controls="mobile-menu" aria-label="Open menu" aria-expanded="false" style="all:unset;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;width:48px;height:48px;color:#fff;border:1px solid rgba(255,255,255,.3);border-radius:14px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></svg></button>
+</div>
+</div>
+<nav class="mb" id="mobile-menu" hidden aria-label="Mobile" style="border-top:1px solid rgba(255,255,255,.12);padding:8px 24px 24px;display:grid;font-weight:700">
+<a href="index.html#platform" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Platform</a>
+<a href="field-triage.html" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Field Triage</a>
+<a href="index.html#missions" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Solutions</a>
+<a href="https://detegoglobal.com/training/" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Training</a>
+<a href="https://detegoglobal.com/resources/" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Resources</a>
+<a href="index.html#about" style="color:#fff;text-decoration:none;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.1)">Company</a>
+<a class="bp" href="https://detegoglobal.com/request-a-trial/" style="margin-top:18px;justify-content:center">Request a 30-day trial</a>
+</nav>
+</header>
+
+
+<!-- Cover -->
+<section aria-label="Cover" class="dk panel hero-p" style="background:linear-gradient(135deg,#22366D 0%,#0F1935 72%);color:#fff"><svg aria-hidden="true" viewBox="0 0 100 100" preserveAspectRatio="none" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;mix-blend-mode:overlay"><g stroke="#FFFFFF" stroke-opacity=".55" fill="none"><line x1="-10" y1="112" x2="58" y2="-12" vector-effect="non-scaling-stroke"/><line x1="34" y1="112" x2="112" y2="14" vector-effect="non-scaling-stroke"/><line x1="-10" y1="34" x2="112" y2="78" vector-effect="non-scaling-stroke"/></g></svg>
+<div class="w" style="padding-top:56px;padding-bottom:clamp(64px,8vw,112px)">
+<p class="m" style="margin:0 0 20px;color:#30A9E1">Design rationale</p>
+<h1 class="d" style="font-size:clamp(60px,8.4vw,120px);max-width:1000px">Notes on the redesign</h1>
+<p style="margin:24px 0 0;max-width:720px;font-size:20px;font-weight:300;color:#D8DEE2">I redesigned two pages: the homepage and the Field Triage product page. I wanted to make it clearer what Detego does, back up its claims with real figures, and give visitors an obvious next step, all within the brand guidelines.</p>
+<div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:40px">
+<a href="index.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;background:#30A9E1;color:#0F1935;font-weight:700;text-decoration:none">Open the homepage</a>
+<a href="field-triage.html" style="display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:1px solid rgba(255,255,255,.4);color:#fff;font-weight:700;text-decoration:none">Open the Field Triage page</a>
+</div>
+<p style="margin:40px 0 0;font-size:14px;color:#D8DEE2">Prepared for the Detego Global Marketing Manager and recruitment team · December 2026</p>
+</div>
+</section>
+
+<main>
+<!-- 01 Brand -->
+<section class="w s" style="border-top:none">
+<div class="sec"><div style="flex:1 1 480px"><p class="m" style="margin:0 0 14px;color:#22366D">01 · Brand</p><h2 class="d" style="font-size:clamp(44px,5vw,68px)">What I took from the brand</h2></div>
+<p style="flex:1 1 420px;margin:0;color:#525A5F">Detego Global is a British digital forensics company, founded in 2003, serving military, law enforcement, intelligence and corporate investigators in 70+ countries. Its voice is authoritative and mission-led, backed by patents and awards. Buyers are technical and short on time, and users are often frontline staff, so the copy needs to be specific rather than salesy.</p></div>
+<p class="m" style="margin:0 0 12px;color:#22366D">Tier 1 · brand styling, headings, colour blocking</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><div><div style="height:96px;border-radius:16px;background:#30A9E1"></div><p style="margin:10px 0 0;font-weight:700">Detego Sky</p><p class="m" style="margin:2px 0 0;color:#525A5F">#30A9E1 · tier 1</p></div><div><div style="height:96px;border-radius:16px;background:#22366D"></div><p style="margin:10px 0 0;font-weight:700">Detego Blue</p><p class="m" style="margin:2px 0 0;color:#525A5F">#22366D · tier 1</p></div><div><div style="height:96px;border-radius:16px;background:linear-gradient(90deg,#30A9E1,#22366D)"></div><p style="margin:10px 0 0;font-weight:700">Gradient #1</p><p class="m" style="margin:2px 0 0;color:#525A5F">Sky → Blue</p></div><div><div style="height:96px;border-radius:16px;background:linear-gradient(90deg,#22366D,#0F1935)"></div><p style="margin:10px 0 0;font-weight:700">Gradient #2</p><p class="m" style="margin:2px 0 0;color:#525A5F">Blue → Midnight · hero</p></div></div>
+<p class="m" style="margin:28px 0 12px;color:#22366D">Tier 2 · supporting</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><div><div style="height:96px;border-radius:16px;background:#0F1935"></div><p style="margin:10px 0 0;font-weight:700">Detego Midnight</p><p class="m" style="margin:2px 0 0;color:#525A5F">#0F1935 · dark bands</p></div><div><div style="height:96px;border-radius:16px;background:#1A2020"></div><p style="margin:10px 0 0;font-weight:700">Detego Black</p><p class="m" style="margin:2px 0 0;color:#525A5F">#1A2020 · body text</p></div><div><div style="height:96px;border-radius:16px;background:#525A5F"></div><p style="margin:10px 0 0;font-weight:700">Detego Grey #3</p><p class="m" style="margin:2px 0 0;color:#525A5F">#525A5F · captions</p></div><div><div style="height:96px;border-radius:16px;background:#959FA4"></div><p style="margin:10px 0 0;font-weight:700">Detego Grey #2</p><p class="m" style="margin:2px 0 0;color:#525A5F">#959FA4 · rules on grey</p></div><div><div style="height:96px;border-radius:16px;background:#D8DEE2"></div><p style="margin:10px 0 0;font-weight:700">Detego Grey #1</p><p class="m" style="margin:2px 0 0;color:#525A5F">#D8DEE2 · lines, bands</p></div></div>
+<p class="m" style="margin:28px 0 12px;color:#22366D">Tier 3 · infographics only (used for the red-amber-green alerts)</p>
+<div class="g" style="grid-template-columns:repeat(auto-fit,minmax(170px,1fr))"><div><div style="height:96px;border-radius:16px;background:#B72126"></div><p style="margin:10px 0 0;font-weight:700">Detego Red</p><p class="m" style="margin:2px 0 0;color:#525A5F">#B72126 · RAG red</p></div><div><div style="height:96px;border-radius:16px;background:#F1B51C"></div><p style="margin:10px 0 0;font-weight:700">Detego Yellow</p><p class="m" style="margin:2px 0 0;color:#525A5F">#F1B51C · RAG amber</p></div><div><div style="height:96px;border-radius:16px;background:#85C441"></div><p style="margin:10px 0 0;font-weight:700">Detego Green</p><p class="m" style="margin:2px 0 0;color:#525A5F">#85C441 · RAG green</p></div></div>
+<div class="g" style="margin-top:32px">
+<div class="c"><p class="d" style="font-size:56px">Rift Bold</p><h3 style="margin-top:12px">Headlines · Sky or Blue only</h3><p>Rift Bold is used only for main and section headings, always in Detego Sky (on dark) or Detego Blue (on light). The concept renders it with the approved fallback, Bebas. In production, Rift loads from Adobe Fonts.</p></div>
+<div class="c"><p class="f" style="font-size:56px;color:#30A9E1">Rift Regular</p><h3 style="margin-top:12px">Feature · quotes and stats</h3><p>The feature font carries pull-out stats and customer quotes in Tier 1 colours, for example "8× faster", "1TB in under 5 minutes" and the Swedish MOD quote.</p></div>
+<div class="c"><p style="margin:0;font-size:34px;font-weight:300;color:#1A2020;line-height:1.2">Azo Sans Light</p><h3 style="margin-top:22px">Body · Detego Black</h3><p>Body copy is light, left-aligned and set in Detego Black. Sub-headings and inline emphasis are bold. The concept uses the approved fallbacks, Open Sans Light and Bold, until Azo Sans is licensed for the web.</p></div>
+</div>
+<div style="margin-top:24px;background:#D8DEE2;padding:28px 32px;font-size:15px;border-radius:24px"><p class="m" style="margin:0 0 10px;color:#22366D">Applied from Detego Brand Guidelines V1.0</p><p style="margin:0">The logo is the official white version on dark backgrounds, unaltered, with a clear exclusion zone equal to the DG device width. The fine straight graphic lines run out of frame: white with an overlay effect on colour, Grey #1 on white. Icons use fine lines with square caps and joins, in Tier 1 and 2 colours only.</p><p style="margin:12px 0 0"><strong>Deliberate exceptions:</strong> the guidelines prefer the logo top-right, and I follow that on this cover. In the site header it stays top-left, where web visitors expect the home link.</p></div>
+</section>
+
+<!-- 02 Creative -->
+<section class="dk panel" style="background:#0F1935;color:#fff">
+<div class="w" style="padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px)">
+<div class="sec"><div style="flex:1 1 480px"><p class="m" style="margin:0 0 14px;color:#30A9E1">02 · Look and feel</p><h2 class="d" style="font-size:clamp(44px,5vw,68px)">The idea behind the look</h2></div>
+<p style="flex:1 1 420px;margin:0;color:#D8DEE2">Investigators spend their days finding the few things that matter in a lot of data. I wanted the pages to feel similar: mostly calm white and navy, with Detego Sky kept for the important bits.</p></div>
+<div class="g">
+<div style="border-top:1px solid rgba(255,255,255,.2);padding-top:22px"><h3 style="margin:0 0 8px;font-size:18px">Sky marks what matters</h3><p style="margin:0;color:#D8DEE2;font-size:15px">Detego Sky carries the headlines on dark bands, the primary CTA and found evidence. Content pages stay white with Detego Black text, so attention goes where it should.</p></div>
+<div style="border-top:1px solid rgba(255,255,255,.2);padding-top:22px"><h3 style="margin:0 0 8px;font-size:18px">Laid out, not templated</h3><p style="margin:0;color:#D8DEE2;font-size:15px">Instead of rows of identical cards, the pages use off-centre photo layouts, a simple indexed list of the platform modules and one testimonial at a time. It should feel designed for Detego rather than filled into a template.</p></div>
+<div style="border-top:1px solid rgba(255,255,255,.2);padding-top:22px"><h3 style="margin:0 0 8px;font-size:18px">Signature graphic lines</h3><p style="margin:0;color:#D8DEE2;font-size:15px">I used the brand’s fine straight lines in a few places: the hero, the about section and the closing call to action. They add a bit of structure without the usual hacker-style visuals.</p></div>
+<div style="border-top:1px solid rgba(255,255,255,.2);padding-top:22px"><h3 style="margin:0 0 8px;font-size:18px">Detego’s own words</h3><p style="margin:0;color:#D8DEE2;font-size:15px">All the copy is Detego’s existing wording from the live site. The redesign changes how it’s arranged and presented, not what it says.</p></div>
+</div>
+<p style="margin:32px 0 0;color:#D8DEE2;font-size:15px"><strong style="color:#fff">Imagery:</strong> I used Detego’s own photography from the live site, chosen to match section 08 of the brand book: real people at work, nobody looking at the camera, cropped off-centre. The customer logos, award badges, deployment icons and the Field Triage diagram are also Detego’s own assets, so nothing on the pages is invented.</p>
+</div>
+</section>
+
+<!-- 03 Audit -->
+<section class="w s" style="border-top:none">
+<div class="sec"><div style="flex:1 1 480px"><p class="m" style="margin:0 0 14px;color:#22366D">03 · Audit</p><h2 class="d" style="font-size:clamp(44px,5vw,68px)">What I’d fix on the current site</h2></div></div>
+<div style="overflow-x:auto;border:1px solid #D8DEE2;border-radius:20px"><table>
+<thead><tr><th scope="col" style="width:40%">Current experience</th><th scope="col">Redesign response</th></tr></thead>
+<tbody>
+<tr><td>The hero is a video loop, so the platform name competes with the footage.</td><td>The same headline, “Unified Investigations Platform”, set large on a still photo, with Request a Trial and Watch video right beside it.</td></tr>
+<tr><td>The nine modules live in a long mega menu, and the homepage never says what they are.</td><td>A simple indexed list of the platform modules on the homepage, each with its live description and a link through.</td></tr>
+<tr><td>Customer logos sit near the bottom of the page in a moving carousel.</td><td>A still, greyscale logo row directly under the hero, with colour on hover, plus a separate awards row using the real badges.</td></tr>
+<tr><td>The About page counters show “0”, and the four “Why choose Detego Global” points are only on the About page.</td><td>The four points are brought onto the homepage with their own wording, with the figures pulled out as large feature numbers.</td></tr>
+<tr><td>On the Field Triage page, the explanatory diagram sits low down and the feature list is one long column.</td><td>The diagram gets its own section with a plain colour key, the features become a two-column list, and the product video and testimonial are brought forward.</td></tr>
+<tr><td>There are no FAQs or definitions for search and AI answers.</td><td>FAQ blocks on both pages, answered with sentences taken from the live site.</td></tr>
+</tbody></table></div>
+</section>
+
+<!-- 04 UX -->
+<section class="w s">
+<div class="sec"><div style="flex:1 1 480px"><p class="m" style="margin:0 0 14px;color:#22366D">04 · UX decisions</p><h2 class="d" style="font-size:clamp(44px,5vw,68px)">UX decisions</h2></div></div>
+<div class="g">
+<div class="c"><h3>One primary action</h3><p>“Request a Trial” is the only Detego Sky button. It appears in the header, the hero and the closing section. "Talk to a specialist" or "Book a demonstration" is the secondary route for buyers who aren't ready for a trial.</p></div>
+<div class="c"><h3>Navigation by task</h3><p>The Platform mega menu groups the modules by what they do, and Solutions groups pages by industry. That gives two clear routes in: "what does it do" and "is it for me".</p></div>
+<div class="c"><h3>Solutions by Industry</h3><p>The four industries from the live homepage sit in a tab strip next to a photo that changes with them, with the other solution pages linked underneath.</p></div>
+<div class="c"><h3>Real proof, shown properly</h3><p>Testimonials are shown one at a time so they get read, the customer logos sit right under the hero, and the Field Triage page explains its alerts with Detego’s own diagram instead of a mocked-up screen.</p></div>
+<div class="c"><h3>Accessibility</h3><p>Semantic landmarks, real buttons and links, visible focus rings, 44px+ touch targets, native details/summary for FAQs, aria-pressed on toggles, and RAG states labelled in text, not colour alone.</p></div>
+<div class="c"><h3>Responsive layout</h3><p>Fluid grids reflow from 1440px down to phone width. The navigation collapses into a menu button, and the type scales with clamp().</p></div>
+</div>
+</section>
+
+<!-- 05 Product choice -->
+<section class="panel" style="background:#D8DEE2">
+<div class="w" style="padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px);display:flex;flex-wrap:wrap;gap:40px 80px">
+<div style="flex:1 1 380px"><p class="m" style="margin:0 0 14px;color:#22366D">05 · Product selection</p><h2 class="d" style="font-size:clamp(44px,5vw,68px)">Why Field Triage?</h2></div>
+<ol style="flex:999 1 560px;margin:0;padding-left:22px;display:grid;gap:14px;color:#1A2020">
+<li><strong>It’s the easiest product to show.</strong> The patented red-amber-green alert turns a technical product into an idea anyone can understand at a glance.</li>
+<li><strong>The proof is strong.</strong> It won the Security and Policing Innovation Award in Digital Forensics, and the Swedish MOD testimonial names it directly.</li>
+<li><strong>There are real numbers to use.</strong> Xpress HashScan is 6× faster on pictures and video and 3× faster across all file types.</li>
+<li><strong>Lots of teams need it.</strong> Police, military, border, probation and corporate teams all face the same "what do we seize?" moment.</li>
+<li><strong>It leads into the rest of the platform.</strong> Triage leads naturally into Ballistic Imager, Analyse AI+ and Case Manager, which creates strong internal links.</li>
+</ol>
+</div>
+</section>
+
+<!-- 06 SEO AEO GEO -->
+<section class="w s" style="border-top:none">
+<div class="sec"><div style="flex:1 1 480px"><p class="m" style="margin:0 0 14px;color:#22366D">06 · Search and AI answers</p><h2 class="d" style="font-size:clamp(44px,5vw,68px)">SEO, AEO and GEO</h2></div></div>
+<div class="g">
+<div class="c"><p class="m" style="margin:0 0 10px;color:#22366D">SEO</p><h3>Search intent and structure</h3><p>One H1 per page, matched to the search terms people use ("digital forensics", "on-scene triage"). H2s describe what each section covers. The pages use semantic landmarks (header, nav, main, section, footer), a breadcrumb, and internal links from every module mention to its product page and from every mission to its solutions page.</p></div>
+<div class="c" style="border-top-color:#30A9E1"><p class="m" style="margin:0 0 10px;color:#22366D">AEO</p><h3>Answer-first content</h3><p>Question headings like "What is Detego Global?", "Who uses Detego?" and "How does Field Triage work?" are each followed by a short, self-contained answer. FAQ blocks cover trials, training and compliance-style questions, ready to be marked up as FAQPage.</p></div>
+<div class="c" style="border-top-color:#1A2020"><p class="m" style="margin:0 0 10px;color:#22366D">GEO</p><h3>One clear entity</h3><p>There's one canonical description of the company, with its legal name, founding year, HQ and leadership. Each product gets one consistent one-line definition reused everywhere. Specific, attributed facts and sameAs links to official profiles give AI systems something reliable to cite.</p></div>
+</div>
+<div style="overflow-x:auto;margin-top:32px;border:1px solid #D8DEE2;border-radius:20px"><table>
+<thead><tr><th scope="col">Page</th><th scope="col">Title tag</th><th scope="col">Meta description</th></tr></thead>
+<tbody>
+<tr><td><strong>Homepage</strong><br><span style="color:#525A5F">/</span></td><td>Detego Global | Digital Forensics, Case Management and Endpoint Monitoring</td><td>Detego Global's award-winning Unified Digital Forensics Platform helps military, law enforcement and enterprise teams acquire, analyse and report on digital evidence. Try it free for 30 days.</td></tr>
+<tr><td><strong>Field Triage</strong><br><span style="color:#525A5F">/field-triage/</span></td><td>Field Triage | On-Scene Digital Forensics Triage | Detego Global</td><td>Triage computers, servers and removable media on scene. Patented red-amber-green alerts and Xpress HashScan help frontline teams decide what to seize in minutes.</td></tr>
+</tbody></table></div>
+<div style="display:flex;flex-wrap:wrap;gap:20px;margin-top:32px">
+<div style="flex:1 1 520px;min-width:0"><p class="m" style="margin:0 0 10px;color:#525A5F">Structured data to ship (JSON-LD, excerpt)</p>
+<pre style="margin:0;border-radius:20px;background:#0F1935;color:#D8DEE2;padding:24px;font:13px/1.6 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto;white-space:pre">{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "Detego Global",
+  "legalName": "Mobile Content Management Solutions (MCMS) Limited",
+  "foundingDate": "2003",
+  "founder": { "@type": "Person", "name": "Dave Kirk" },
+  "address": { "@type": "PostalAddress",
+    "addressLocality": "Horsham", "addressCountry": "GB" },
+  "sameAs": [
+    "https://www.linkedin.com/company/detegoforensics",
+    "https://www.youtube.com/channel/UCsJHmT0eSe9pZZ10zGCWKLQ" ]
+}</pre></div>
+<div style="flex:1 1 380px;min-width:0" class="c"><h3>Also on each page</h3><p>SoftwareApplication for Field Triage (with award and provider), FAQPage for every FAQ block, BreadcrumbList, canonical URLs, hreflang for EN / ES / PT-BR, and Open Graph images built from Detego’s own photography.</p></div>
+</div>
+</section>
+
+<!-- 07 Next -->
+<section class="dk panel" style="background:#22366D;color:#fff">
+<div class="w" style="padding-top:clamp(64px,8vw,112px);padding-bottom:clamp(64px,8vw,112px)">
+<p class="m" style="margin:0 0 14px;color:#30A9E1">07 · Next steps</p>
+<h2 class="d" style="font-size:clamp(44px,5vw,68px)">What I’d do next</h2>
+<div class="g" style="margin-top:40px">
+<div style="border-top:1px solid rgba(255,255,255,.25);padding-top:20px"><h3 style="margin:0 0 8px;font-size:18px">Measure</h3><p style="margin:0;color:#D8DEE2;font-size:15px">Trial requests, demo bookings, CTA click-through, scroll depth on product pages, and organic and AI-referral traffic to FAQ content.</p></div>
+<div style="border-top:1px solid rgba(255,255,255,.25);padding-top:20px"><h3 style="margin:0 0 8px;font-size:18px">Test</h3><p style="margin:0;color:#D8DEE2;font-size:15px">A/B test the hero headline (scene-to-court vs speed-led) and the trial-first vs demo-first CTA order by audience.</p></div>
+<div style="border-top:1px solid rgba(255,255,255,.25);padding-top:20px"><h3 style="margin:0 0 8px;font-size:18px">Confirm with Detego</h3><p style="margin:0;color:#D8DEE2;font-size:15px">Brand guidelines, award years, permission to name customers and quote testimonials, approved product screenshots and photography.</p></div>
+</div>
+<p style="margin:40px 0 0;font-size:13px;color:#D8DEE2">All page copy, figures, awards, customer logos, quotes and imagery come from detegoglobal.com as published in December 2026. FAQ answers reuse the live site’s own sentences.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="dk site-ftr" style="background:#0F1935;color:#D8DEE2;font-size:14px">
+<div class="w" style="padding-top:72px;padding-bottom:32px">
+<div style="display:flex;flex-wrap:wrap;gap:40px 56px">
+<div style="flex:1 1 280px;min-width:0">
+<img src="assets/detego-logo-white.svg" alt="Detego Global" style="height:48px;width:auto;display:block">
+<p style="margin:20px 0 0;max-width:320px">Award-winning digital forensics, case management and endpoint monitoring for military, law enforcement, intelligence and corporate investigators.</p>
+<div style="display:flex;gap:8px;margin-top:22px">
+<a href="https://www.linkedin.com/company/detegoforensics" aria-label="Detego Global on LinkedIn" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg></a>
+<a href="https://www.youtube.com/channel/UCsJHmT0eSe9pZZ10zGCWKLQ" aria-label="Detego Global on YouTube" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg></a>
+<a href="https://twitter.com/detegoforensics" aria-label="Detego Global on X" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M4 4l16 16"/><path d="M20 4 4 20"/></svg></a>
+<a href="https://www.facebook.com/profile.php?id=100069245230245" aria-label="Detego Global on Facebook" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a>
+<a href="https://www.instagram.com/detego_global/" aria-label="Detego Global on Instagram" style="display:inline-flex;width:44px;height:44px;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#fff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter" aria-hidden="true"><rect width="20" height="20" x="2" y="2" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><path d="M17.5 6.5h.01"/></svg></a>
+</div>
+</div>
+<nav aria-label="Footer" style="flex:999 1 640px;min-width:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:32px">
+<div><p class="m" style="margin:0 0 14px;color:#30A9E1">Software</p><p style="margin:0;display:grid;gap:10px"><a href="index.html#platform" style="color:#D8DEE2;text-decoration:none">Unified Platform</a><a href="field-triage.html" style="color:#D8DEE2;text-decoration:none">Field Triage</a><a href="https://detegoglobal.com/ballistic-imager/" style="color:#D8DEE2;text-decoration:none">Ballistic Imager</a><a href="https://detegoglobal.com/analyse-ai-plus/" style="color:#D8DEE2;text-decoration:none">Analyse AI+</a><a href="https://detegoglobal.com/detego-case-manager-for-dfir/" style="color:#D8DEE2;text-decoration:none">Case Manager</a><a href="https://detegoglobal.com/endpoint-monitor/" style="color:#D8DEE2;text-decoration:none">Endpoint Monitor</a></p></div>
+<div><p class="m" style="margin:0 0 14px;color:#30A9E1">Hardware</p><p style="margin:0;display:grid;gap:10px"><a href="https://detegoglobal.com/rapid-deployment-kits/" style="color:#D8DEE2;text-decoration:none">Rapid Deployment Kit</a><a href="https://detegoglobal.com/military-deployment-packs/" style="color:#D8DEE2;text-decoration:none">Military Deployment Kit</a><a href="https://detegoglobal.com/kiosks/" style="color:#D8DEE2;text-decoration:none">Detego Kiosk</a><a href="https://detegoglobal.com/mission-darkness/" style="color:#D8DEE2;text-decoration:none">Mission Darkness</a></p></div>
+<div><p class="m" style="margin:0 0 14px;color:#30A9E1">Company</p><p style="margin:0;display:grid;gap:10px"><a href="https://detegoglobal.com/about/" style="color:#D8DEE2;text-decoration:none">About</a><a href="https://detegoglobal.com/our-partners/" style="color:#D8DEE2;text-decoration:none">Partners</a><a href="https://detegoglobal.com/careers/" style="color:#D8DEE2;text-decoration:none">Careers</a><a href="https://detegoglobal.com/newsroom/" style="color:#D8DEE2;text-decoration:none">Newsroom</a><a href="https://detegoglobal.com/events-calendar/" style="color:#D8DEE2;text-decoration:none">Events</a><a href="https://detegoglobal.com/our-csr-initiatives/" style="color:#D8DEE2;text-decoration:none">CSR</a></p></div>
+<div><p class="m" style="margin:0 0 14px;color:#30A9E1">Offices</p><address style="font-style:normal;display:grid;gap:12px"><span><strong style="color:#fff">UK HQ</strong><br>Unit 3 Foundry Court, Foundry Lane, Horsham RH13 5PY</span><span><strong style="color:#fff">Global office</strong><br>Johannesburg, South Africa</span><span>Washington D.C. · Dubai · Nairobi</span></address></div>
+</nav>
+</div>
+<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;margin-top:56px;padding-top:24px;border-top:1px solid rgba(255,255,255,.12);font-size:13px">
+<p style="margin:0">© 2026 Mobile Content Management Solutions (MCMS) Limited, trading as Detego Global.</p>
+<p style="margin:0;display:flex;flex-wrap:wrap;gap:8px 20px"><a href="https://detegoglobal.com/terms-conditions/" style="color:#D8DEE2">Terms</a><a href="https://detegoglobal.com/privacy-policy/" style="color:#D8DEE2">Privacy</a><a href="https://detegoglobal.com/cookie-policy/" style="color:#D8DEE2">Cookies</a><a href="https://detegoglobal.com/modern-slavery-statement/" style="color:#D8DEE2">Modern slavery statement</a><a href="https://detegoglobal.com/cisa-secure-software-development-attestation-form/" style="color:#D8DEE2">CISA attestation</a></p>
+</div>
+<p style="margin:20px 0 0;font-size:12px;color:#959FA4">Redesign concept for assessment purposes. Not the live Detego Global website.</p>
+</div>
+</footer>
+</div>
+
+<script>
+(function(){var b=document.getElementById('menu-btn'),m=document.getElementById('mobile-menu');if(!b||!m)return;
+b.addEventListener('click',function(){var o=m.hidden;m.hidden=!o;b.setAttribute('aria-expanded',o?'true':'false');b.setAttribute('aria-label',o?'Close menu':'Open menu');var h=document.querySelector('.site-hdr');if(h)h.classList.toggle('open',o);});})();
+</script>
+
+<script>
+(function(){var h=document.querySelector('.site-hdr');if(h){var f=function(){h.classList.toggle('scrolled',window.scrollY>40)};f();window.addEventListener('scroll',f,{passive:true});}
+if(!('IntersectionObserver' in window))return;var els=document.querySelectorAll('main > section:not(:first-child), .lift');
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(el){el.classList.add('rv');io.observe(el)});})();
+</script>
+</body>
+</html>
